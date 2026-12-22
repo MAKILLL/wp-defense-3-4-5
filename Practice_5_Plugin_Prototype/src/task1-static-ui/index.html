@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS2 Bind &amp; Config Generator — Статический макет (Задание 1)</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="plugin-header">
+            <div>
+                <h1>CS2 Bind &amp; Config Generator</h1>
+                <p class="subtitle">Статический макет интерфейса плагина (Задание 1.4 — тестовые данные JS)</p>
+            </div>
+            <nav class="tabs" aria-label="Переключение ролей">
+                <button type="button" class="tab-btn active" data-tab="visitor">Экран посетителя</button>
+                <button type="button" class="tab-btn" data-tab="admin">Экран администратора</button>
+            </nav>
+        </header>
+
+        <!-- ЭКРАН ПОСЕТИТЕЛЯ -->
+        <section id="tab-visitor" class="tab-panel active">
+            <div class="grid-2">
+                <!-- Блок 1: Выбор биндов и клавиш -->
+                <div class="card">
+                    <h2>1. Настройка биндов CS2</h2>
+                    <form id="generator-form" novalidate>
+                        <div id="binds-list" class="binds-list"></div>
+
+                        <div class="form-row" style="margin-top: 14px;">
+                            <div class="form-group">
+                                <label for="cfg-fps">Ограничение FPS (fps_max)</label>
+                                <input type="number" id="cfg-fps" min="0" max="999" value="400">
+                            </div>
+                            <div class="form-group checkbox-wrap">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="cfg-echo" checked>
+                                    Добавить уведомление в консоль (echo)
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Сгенерировать autoexec.cfg</button>
+                    </form>
+                    <div id="gen-error" class="alert error hidden"></div>
+                </div>
+
+                <!-- Блок 2: Готовый конфиг -->
+                <div class="card">
+                    <h2>2. Готовый конфиг</h2>
+                    <p class="hint">Скопируйте команды в консоль CS2 или сохраните как <code>autoexec.cfg</code>.</p>
+                    <textarea id="cfg-output" class="code-output" rows="14" readonly></textarea>
+                    <div class="btn-row">
+                        <button type="button" id="copy-btn" class="btn btn-success">Скопировать конфиг</button>
+                        <button type="button" id="download-btn" class="btn btn-outline">Скачать autoexec.cfg</button>
+                    </div>
+                    <div id="copy-msg" class="alert success hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЭКРАН АДМИНИСТРАТОРА -->
+        <section id="tab-admin" class="tab-panel">
+            <div class="grid-admin">
+                <div class="card">
+                    <h2>Добавить бинд в базу</h2>
+                    <form id="admin-add-form" novalidate>
+                        <div class="form-group">
+                            <label for="add-title">Название бинда *</label>
+                            <input type="text" id="add-title" placeholder="Например: Очистка чата">
+                        </div>
+                        <div class="form-group">
+                            <label for="add-cat">Категория</label>
+                            <select id="add-cat">
+                                <option value="movement">Движение</option>
+                                <option value="weapons">Оружие и гранаты</option>
+                                <option value="audio_ui">Интерфейс и звук</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="add-key">Клавиша по умолчанию *</label>
+                            <input type="text" id="add-key" placeholder="Например: C или MWHEELDOWN">
+                        </div>
+                        <div class="form-group">
+                            <label for="add-cmd">Шаблон команды ({KEY} — подстановка) *</label>
+                            <input type="text" id="add-cmd" placeholder='bind "{KEY}" "slot7"'>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Добавить бинд</button>
+                    </form>
+                    <div id="admin-msg" class="alert hidden"></div>
+                </div>
+
+                <div class="card">
+                    <div class="admin-toolbar">
+                        <h2>Справочник биндов</h2>
+                        <div class="filter-group">
+                            <label for="admin-filter">Категория:</label>
+                            <select id="admin-filter">
+                                <option value="all">Все категории</option>
+                                <option value="movement">Движение</option>
+                                <option value="weapons">Оружие и гранаты</option>
+                                <option value="audio_ui">Интерфейс и звук</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Название</th>
+                                    <th>Категория</th>
+                                    <th>Клавиша</th>
+                                    <th>Шаблон команды</th>
+                                    <th>Статус</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-binds-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

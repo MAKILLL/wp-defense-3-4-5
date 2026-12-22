@@ -1,0 +1,26 @@
+/*
+Theme Name: Twenty Twenty-One Child
+Theme URI: https://wordpress.org/themes/twentytwentyone/
+Template: twentytwentyone
+Author: Студент Лотов М. А.
+Description: Дочерняя тема для практической работы №3 (Задание 1.4).
+Version: 1.0.0
+Text Domain: twentytwentyone-child
+*/
+
+/* Дополнительные пользовательские стили дочерней темы */
+.site-footer .site-info {
+    border-top: 2px solid #0073aa;
+    padding-top: 20px;
+    font-size: 15px;
+}
+
+.child-theme-notice {
+    background: #e7f5ff;
+    border: 1px solid #74c0fc;
+    color: #1971c2;
+    padding: 10px 15px;
+    border-radius: 4px;
+    margin-top: 10px;
+    font-weight: 500;
+}

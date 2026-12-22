@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игровой клуб «Respawn» - Информационный сайт о видеоиграх (HTML/CSS/JS)</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="game-header">
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="index.html">GAME<span>CLUB</span></a>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="about.html">О клубе</a></li>
+                    <li><a href="single.html">Обзоры и статьи</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">Клуб любителей видеоигр «Respawn»</h1>
+            <p class="hero-subtitle">Информационный портал для геймеров: независимые рецензии, соревновательная аналитика и технические гайды.</p>
+            <a href="#articles" class="btn-primary">Смотреть материалы</a>
+        </div>
+    </section>
+
+    <main class="container" id="articles">
+        <h2 class="section-title">Актуальные обзоры и публикации</h2>
+
+        <div class="cards-grid">
+            <!-- Card 1 -->
+            <article class="game-card">
+                <img src="images/game1.jpg" alt="Counter-Strike 2" class="card-img">
+                <div class="card-content">
+                    <span class="card-badge">Обзор игры</span>
+                    <h3 class="card-title"><a href="single.html">Обзор Counter-Strike 2: эволюция соревновательного шутера</a></h3>
+                    <p class="card-desc">Подробный разбор шутера от Valve: движок Source 2, новая физика динамического дыма и особенности сабтика.</p>
+                    <a href="single.html" class="card-btn">Читать далее &rarr;</a>
+                </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="game-card">
+                <img src="images/game2.jpg" alt="Dota 2 Аналитика" class="card-img">
+                <div class="card-content">
+                    <span class="card-badge">Киберспорт</span>
+                    <h3 class="card-title"><a href="single.html">Анализ соревновательного баланса и меты в Dota 2</a></h3>
+                    <p class="card-desc">Тактический обзор текущего патча: доминирующие герои, расстановка линий и стратегии удержания карты.</p>
+                    <a href="single.html" class="card-btn">Читать далее &rarr;</a>
+                </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="game-card">
+                <img src="images/game3.jpg" alt="Cyberpunk 2077" class="card-img">
+                <div class="card-content">
+                    <span class="card-badge">Обзор игры</span>
+                    <h3 class="card-title"><a href="single.html">Обзор Cyberpunk 2077: Phantom Liberty — триумф Найт-Сити</a></h3>
+                    <p class="card-desc">Рецензия на масштабное дополнение: шпионский триллер в Догтауне, переработка древа перков и графика с трассировкой лучей.</p>
+                    <a href="single.html" class="card-btn">Читать далее &rarr;</a>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer class="game-footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026 Игровой клуб «Respawn». Некоммерческий информационный сайт о видеоиграх.</p>
+            <p>Тематика №9: Игровой клуб — сайт о видеоиграх с обзорами и материалами.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
